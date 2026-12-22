@@ -1,0 +1,16 @@
+{
+  "component.name": "Notes",
+  "connector.notes.name": "Notes",
+  "view.notes.name": "Notes",
+  "component.description": "Write notes with tags and optional document references.",
+  "action.create": "New note",
+  "field.title": "Title",
+  "field.body": "Body",
+  "field.tags": "Tags, separated by commas",
+  "field.source": "Source document",
+  "note.preview": "Preview\n{body}",
+  "action.save": "Save",
+  "action.delete": "Delete",
+  "empty": "No records yet",
+  "error": "Could not load records."
+}

@@ -1,0 +1,16 @@
+{
+  "component.name": "笔记",
+  "connector.notes.name": "笔记",
+  "view.notes.name": "笔记",
+  "component.description": "用标签整理笔记，可附上文档来源。",
+  "action.create": "新建笔记",
+  "field.title": "标题",
+  "field.body": "正文",
+  "field.tags": "标签",
+  "field.source": "来源",
+  "note.preview": "预览\n{body}",
+  "action.save": "保存",
+  "action.delete": "删除",
+  "empty": "暂无记录",
+  "error": "无法载入记录。"
+}
