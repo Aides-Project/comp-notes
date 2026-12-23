@@ -55,7 +55,10 @@ test('English and Simplified Chinese cover the preview and native editing states
     assert.notEqual(zh['view.' + entry.id + '.name'], entry.name)
   }
   const keys = [...JSON.stringify(view).matchAll(/@l10n:([.a-zA-Z0-9_-]+)/g)].map(m => m[1])
-  for (const k of ['back','cancel','conflict','copy','discard','edit','extra','next','previous','readonly',
-                   'refresh','review','select','truncated','unknown','draft','current','compare','limit']) keys.push('ui.notes.' + k)
+  for (const k of ['back','cancel','conflict','discard','edit','extra','next','previous','readonly',
+                   'refresh','truncated','unknown','draft','current','compare','limit']) keys.push('ui.notes.' + k)
   for (const key of keys) assert.ok(en[key] && zh[key], key)
+  // The desktop owns the cross-component selection menu and approval sheet.
+  assert.deepEqual(new Set(Object.keys(en).filter(k => k.startsWith('ui.notes.'))),
+                   new Set(keys.filter(k => k.startsWith('ui.notes.'))))
 })
