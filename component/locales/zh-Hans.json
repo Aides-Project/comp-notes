@@ -32,7 +32,7 @@
   "ui.notes.extra": "新增段落",
   "ui.notes.modified": "修改时间",
   "ui.notes.title": "标题",
-  "ui.notes.hint": "首行是标题。另存副本时，只粘贴选中的文字。",
+  "ui.notes.hint": "首行是标题。",
   "ui.notes.verified": "已在所选 Mac 上核验",
   "ui.notes.previous": "上一页",
   "ui.notes.next": "下一页",
@@ -48,5 +48,9 @@
   "ui.notes.edit": "编辑纯文本",
   "ui.notes.new": "新备忘录",
   "ui.notes.select": "选择",
-  "ui.notes.discard": "放弃更改"
+  "ui.notes.discard": "放弃更改",
+  "ui.notes.draft": "尚未保存的文字",
+  "ui.notes.current": "当前备忘录",
+  "ui.notes.compare": "与最新版本对比",
+  "ui.notes.limit": "纯文本最多 65,536 字节。追加时，原文和新增段落合并计算。"
 }

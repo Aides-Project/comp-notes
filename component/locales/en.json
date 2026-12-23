@@ -32,7 +32,7 @@
   "ui.notes.extra": "New paragraph",
   "ui.notes.modified": "Modified",
   "ui.notes.title": "Title",
-  "ui.notes.hint": "The first line becomes the title. To save a separate copy, paste only the text you selected.",
+  "ui.notes.hint": "The first line becomes the title.",
   "ui.notes.verified": "Verified on the selected Mac",
   "ui.notes.previous": "Previous",
   "ui.notes.next": "Next",
@@ -48,5 +48,9 @@
   "ui.notes.edit": "Edit plain text",
   "ui.notes.new": "New note",
   "ui.notes.select": "Select",
-  "ui.notes.discard": "Discard changes"
+  "ui.notes.discard": "Discard changes",
+  "ui.notes.draft": "Your unsaved text",
+  "ui.notes.current": "Current note",
+  "ui.notes.compare": "Compare with latest",
+  "ui.notes.limit": "Use up to 65,536 bytes of plain text, including the existing note when appending."
 }

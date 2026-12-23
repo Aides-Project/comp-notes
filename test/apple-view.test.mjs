@@ -56,6 +56,6 @@ test('English and Simplified Chinese cover the preview and native editing states
   }
   const keys = [...JSON.stringify(view).matchAll(/@l10n:([.a-zA-Z0-9_-]+)/g)].map(m => m[1])
   for (const k of ['back','cancel','conflict','copy','discard','edit','extra','next','previous','readonly',
-                   'refresh','review','select','truncated','unknown']) keys.push('ui.notes.' + k)
+                   'refresh','review','select','truncated','unknown','draft','current','compare','limit']) keys.push('ui.notes.' + k)
   for (const key of keys) assert.ok(en[key] && zh[key], key)
 })
