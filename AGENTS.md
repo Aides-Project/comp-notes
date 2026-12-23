@@ -14,3 +14,5 @@
 ## Package checks
 
 Use the notes dataset and synthetic cases in test/. Check version conflicts, permission loss, empty data and deletion. Review reference fields after changing the view.
+
+Keep the Apple Notes connector independent of local notes. Test an explicitly selected synthetic folder on one authorized test Mac. Check locked, shared, attached, truncated and complex notes. Test stale reads, approval refusal and revocation. Verify selected text creates a separate copy. A successful readback confirms only the selected device. Keep operation IDs, action input maps and ui.notes.* keys in sync with the native Apple Notes panel. An empty Apple preview fixture means no automatic reads.
