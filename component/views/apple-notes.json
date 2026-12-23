@@ -1,0 +1,187 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.apple-notes.name",
+  "accessibility": "@l10n:ui.notes.accessibility",
+  "emptyState": "@l10n:ui.notes.empty",
+  "errorState": "@l10n:ui.notes.error",
+  "state": {
+    "offset": 0,
+    "query": "",
+    "id": "",
+    "revision": "",
+    "currentTitle": "",
+    "text": "",
+    "extra": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "list",
+      "name": "@l10n:ui.notes.list",
+      "operation": "list",
+      "input": {
+        "offset": "$state.offset",
+        "limit": 10
+      }
+    },
+    {
+      "id": "search",
+      "name": "@l10n:ui.notes.search",
+      "operation": "search",
+      "input": {
+        "query": "$state.query",
+        "offset": "$state.offset",
+        "limit": 10
+      }
+    },
+    {
+      "id": "get",
+      "name": "@l10n:ui.notes.get",
+      "operation": "get",
+      "input": {
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "open",
+      "name": "@l10n:ui.notes.open",
+      "operation": "open",
+      "input": {
+        "id": "$state.id",
+        "currentTitle": "$state.currentTitle"
+      }
+    },
+    {
+      "id": "create",
+      "name": "@l10n:ui.notes.create",
+      "operation": "create",
+      "input": {
+        "text": "$state.text"
+      }
+    },
+    {
+      "id": "update",
+      "name": "@l10n:ui.notes.update",
+      "operation": "update",
+      "input": {
+        "id": "$state.id",
+        "currentTitle": "$state.currentTitle",
+        "revision": "$state.revision",
+        "text": "$state.text"
+      }
+    },
+    {
+      "id": "append",
+      "name": "@l10n:ui.notes.append",
+      "operation": "append",
+      "input": {
+        "id": "$state.id",
+        "currentTitle": "$state.currentTitle",
+        "revision": "$state.revision",
+        "text": "$state.extra"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:ui.notes.source"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:ui.notes.notice"
+    },
+    {
+      "type": "form",
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:ui.notes.list",
+          "action": "list"
+        },
+        {
+          "type": "search",
+          "id": "query",
+          "title": "@l10n:ui.notes.query",
+          "action": "search",
+          "required": true
+        },
+        {
+          "type": "result",
+          "action": "list",
+          "itemsKey": "items",
+          "fields": [
+            "title",
+            "modified"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:ui.notes.title"
+            },
+            "modified": {
+              "label": "@l10n:ui.notes.modified",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "search",
+          "itemsKey": "items",
+          "fields": [
+            "title",
+            "modified"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:ui.notes.title"
+            },
+            "modified": {
+              "label": "@l10n:ui.notes.modified",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:ui.notes.new",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:ui.notes.source"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:ui.notes.hint"
+        },
+        {
+          "type": "multiline",
+          "id": "text",
+          "title": "@l10n:ui.notes.text",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:ui.notes.create",
+          "action": "create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "fields": [
+            "readBack"
+          ],
+          "columns": {
+            "readBack": {
+              "label": "@l10n:ui.notes.verified"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

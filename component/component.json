@@ -26,6 +26,14 @@
       "requires": [
         "connector:notes"
       ]
+    },
+    {
+      "id": "apple-notes",
+      "name": "Apple Notes",
+      "entry": "views/apple-notes.json",
+      "requires": [
+        "connector:apple-notes"
+      ]
     }
   ]
 }

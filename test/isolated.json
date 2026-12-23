@@ -1,0 +1,10 @@
+{
+  "connector": "notes",
+  "kind": "view",
+  "page": "notes",
+  "operation": "list",
+  "input": {
+    "limit": 500,
+    "sort": "title"
+  }
+}
