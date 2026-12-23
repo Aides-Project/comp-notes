@@ -1,8 +1,8 @@
 {
   "component.name": "笔记",
-  "connector.notes.name": "笔记",
-  "view.notes.name": "笔记",
-  "component.description": "用标签整理笔记，可附上文档来源。",
+  "connector.notes.name": "Aides 笔记",
+  "view.notes.name": "Aides 笔记",
+  "component.description": "在 Aides 中用标签整理笔记，或在 Mac 上选定的备忘录文件夹中工作。",
   "action.create": "新建笔记",
   "field.title": "标题",
   "field.body": "正文",
@@ -12,5 +12,6 @@
   "action.save": "保存",
   "action.delete": "删除",
   "empty": "暂无记录",
-  "error": "无法载入记录。"
+  "error": "无法载入记录。",
+  "connector.apple-notes.name": "Apple 备忘录"
 }

@@ -1,8 +1,8 @@
 {
   "component.name": "Notes",
-  "connector.notes.name": "Notes",
-  "view.notes.name": "Notes",
-  "component.description": "Write notes with tags and optional document references.",
+  "connector.notes.name": "Aides Notes",
+  "view.notes.name": "Aides Notes",
+  "component.description": "Keep tagged notes in Aides or work in a selected Apple Notes folder on your Mac.",
   "action.create": "New note",
   "field.title": "Title",
   "field.body": "Body",
@@ -12,5 +12,6 @@
   "action.save": "Save",
   "action.delete": "Delete",
   "empty": "No records yet",
-  "error": "Could not load records."
+  "error": "Could not load records.",
+  "connector.apple-notes.name": "Apple Notes"
 }

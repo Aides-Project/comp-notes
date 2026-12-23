@@ -2,21 +2,26 @@
   "schemaVersion": 1,
   "id": "notes",
   "name": "Notes",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
-  "description": "Write notes with tags and optional document references.",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.1",
+  "description": "Keep tagged notes in Aides or work in a selected Apple Notes folder on your Mac.",
   "license": "MIT",
   "connectors": [
     {
       "id": "notes",
-      "name": "Notes",
+      "name": "Aides Notes",
       "entry": "connector/notes.json"
+    },
+    {
+      "id": "apple-notes",
+      "name": "Apple Notes",
+      "entry": "connector/apple-notes.json"
     }
   ],
   "views": [
     {
       "id": "notes",
-      "name": "Notes",
+      "name": "Aides Notes",
       "entry": "views/notes.json",
       "requires": [
         "connector:notes"
