@@ -122,8 +122,8 @@ checks the original notes page and dataset retention. To check an upgrade,
 pass the path to a verified 1.0.0 archive as the final argument to the
 isolated command.
 
-See the [public specification](https://github.com/Aides-Project/components/tree/1e0dbc31301348e69835eaa5a08df7d876e994f8/specifications/v1)
-and the [isolated developer flow](https://github.com/Aides-Project/components/blob/1e0dbc31301348e69835eaa5a08df7d876e994f8/docs/development.md#reproduce-an-isolated-installation).
+See the [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1)
+and the [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation).
 Use ZIPs only for isolated checks. Official GitHub Releases describe versions.
 Install production builds through the signed catalog in Aides.
 
