@@ -21,4 +21,4 @@
 
 ### Added
 
-- Add Notes, native English and Simplified Chinese presentation, scoped record selection and versioned changes.
+- Create workspace notes with tags and filter them by title or text in English or Simplified Chinese. Select individual notes for a task. Each save checks the record version to prevent replacing a newer edit.
