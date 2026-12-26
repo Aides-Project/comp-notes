@@ -1,5 +1,7 @@
 # Notes
 
+[简体中文](README.zh-Hans.md)
+
 ## Overview
 
 Keep meeting notes, study notes and other writing in an Aides workspace.
@@ -7,8 +9,7 @@ Tag a note to find it later, link it to a source document or share selected
 fields in one Chat.
 
 The signed catalog version, Notes 1.0.0, stores notes in Aides. The unreleased
-1.2.0 build calls this page **Aides Notes** and adds a separate **Apple Notes**
-page. Each page has its own binding. Adding a source does not copy, merge or
+1.3.0 build adds **Apple Notes** and **OneNote** alongside **Aides Notes**. Each page has its own binding. Adding a source does not copy, merge or
 synchronize existing notes.
 
 ## Features
@@ -57,6 +58,12 @@ synchronize existing notes.
   selected Mac. Its account may sync changes to other devices separately. If a
   result is unknown, check Notes on that Mac before submitting again.
 
+### OneNote in the local build
+
+Use the OneNote page to find a title in a selected section, read text, create a page, append meeting notes or replace one plain paragraph. The preview shows the original location, proposed text and whether the notebook is shared. Chat can guide you to the page. No OneNote text is sent to Chat or displayed on the dashboard.
+
+A reviewed OneNote sign-in is still pending. Until then, the Aides and Apple sources remain separate and available under their own permissions.
+
 ## Getting started
 
 1. Install **Notes** from the signed official catalog in Aides. Add it to an Area.
@@ -67,6 +74,13 @@ synchronize existing notes.
 4. Check the preview, choose **Save** and review the change. Find the saved
    note by filtering for its title or a tag.
 
+### Connect another source
+
+1. In Area settings choose Notes and add a separate OneNote connection under Accounts when available. Start with read access. Verify the account and tenant before continuing.
+2. Set the single resource to \`directory\` for a list of notebook names and IDs. In the OneNote page, copy one exact notebook ID. Replace \`directory\` in the resource setting with that ID. Use a separate binding for another notebook.
+3. Choose a top-level section and optionally filter page titles. Select a page by ID, especially when titles match. Expand **More results** and enter the next offset in the corresponding field. Reset offsets and selections before changing sources or filters. Refresh to return to the original text. The location shows the notebook, section, title and page ID for finding the original in OneNote.
+4. For a change, request write permission and enable preview and the desired action. In **Write in OneNote**, review a new page or an append. To replace one paragraph, select an editable row and compare the old and new text. Check who can see the change. Approve one operation and check the verified receipt.
+
 ## Examples
 
 - For a study note, enter `Light` as the title and `physics, optics` as the
@@ -75,6 +89,9 @@ synchronize existing notes.
 - To discuss it in Chat, select the note, review the fields and ask
   “Turn this paragraph into two review questions.” The reference includes
   the paragraph without attaching the lab report.
+
+- Choose a OneNote team section and search for “Weekly review”. Check the ID of the intended meeting page, then preview the addition “Review the budget on Friday”. If another person edited the page, refresh and compare again.
+- “怎样把会议纪要追加到指定的 OneNote 页面？” Chat explains how to open the native page and review the change yourself.
 
 ## Requirements
 
@@ -87,6 +104,9 @@ synchronize existing notes.
   one authorized Mac. Give folders distinct labels if their names are
   ambiguous. If the Mac is locked, offline or no longer authorized, restore
   access there and refresh.
+
+- OneNote needs a separate approved Microsoft account in the global cloud, network access and a notebook available through [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/onenote-list-pages?view=graph-rest-1.0). Organization policies, subscription costs and service throttling can apply. There is no component fee. After a rate limit, wait before refreshing.
+- Lists return up to 16 choices. A reading window contains up to 40 blocks. Pages over 1 MiB, unsupported markup and very long paragraphs may require opening the original. Plain changes are limited to 8,192 UTF-8 bytes. Use OneNote for nested sections, rich editing, files and images.
 
 ## Permissions
 
@@ -104,6 +124,10 @@ synchronize existing notes.
   originals in place. The notes collection remains at version 1. Reuse the
   original dataset and review grants when upgrading.
 
+- OneNote uses delegated Microsoft OAuth with PKCE and identity and renewal scopes \`openid\`, \`offline_access\` and \`User.Read\`. Start with \`Notes.Read\`, then add \`Notes.ReadWrite\` for preview and edits. No Outlook or OneDrive credentials are reused. The host blocks attachment access, background sync, indexing, model use, storage and automated OneNote actions.
+- Graph [creates pages](https://learn.microsoft.com/en-us/graph/onenote-create-page) and [updates individual elements](https://learn.microsoft.com/en-us/graph/onenote-update-page). Collaborators may see changes. Another change can occur between the final check and submission. On conflict reload and compare. If a receipt is missing, inspect the original before deciding whether to try again.
+- Disconnect in Accounts and revoke app consent at Microsoft. Contact your administrator for blocked organizational consent. Keep disabled actions off during upgrades. To roll back, remove the new binding, restore a compatible prior package and select your original dataset again. Existing remote edits remain.
+
 ## Development
 
 Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Run these commands from the repository root.
@@ -115,9 +139,11 @@ node .aides-tools/cli/index.mts validate
 node .aides-tools/cli/index.mts locales
 node .aides-tools/cli/index.mts test component test/fixtures/contracts.json
 node .aides-tools/cli/index.mts test component test/fixtures/contracts-chat.json
+node .aides-tools/cli/index.mts test component test/fixtures/contracts-onenote.json
 node --test test/*.test.mjs
+node .aides-tools/cli/index.mts publication check --version 1.3.0
 node .aides-tools/cli/index.mts package
-node .aides-tools/cli/index.mts verify dist/notes-1.2.0.zip dist/notes-1.2.0.zip.sha256
+node .aides-tools/cli/index.mts verify dist/notes-1.3.0.zip dist/notes-1.3.0.zip.sha256
 ~~~
 
 For the following checks, set `AIDES_DESKTOP` and `AIDES_DEBUG_SERVER` to
@@ -127,10 +153,11 @@ disposable workspace.
 ~~~sh
 node .aides-tools/cli/index.mts preview component views/notes.json normal test/preview.json en
 node .aides-tools/cli/index.mts preview component views/apple-notes.json normal test/apple-preview.json en
-node .aides-tools/cli/isolated.mts dist/notes-1.2.0.zip test/isolated.json
+node .aides-tools/cli/index.mts preview component views/onenote.json normal test/onenote-preview.json en
+node .aides-tools/cli/isolated.mts dist/notes-1.3.0.zip test/isolated.json
 ~~~
 
-Repeat both previews with `zh-Hans` and the empty, denied and error states.
+Repeat all three previews with `zh-Hans` and the empty, denied and error states.
 The Apple preview starts empty and performs no reads. The local host case
 checks the original notes page and dataset retention. To check an upgrade,
 pass the path to a verified 1.0.0 archive as the final argument to the

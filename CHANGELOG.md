@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.3.0
+
+### Added
+
+- Choose a OneNote notebook and section, find pages by title and read plain text.
+- Preview a new page, append meeting notes or replace one plain paragraph with a verified receipt.
+- Navigate between sources and find English and Simplified Chinese guidance in Chat.
+
+### Security
+
+- Keep Microsoft sign-in separate. Live access requires reviewed registration.
+- Block active markup, external links, attachment retrieval and model access to OneNote.
+- Check the selected account, original page, paragraph and draft again before submission.
+
+### Upgrade
+
+- Use Aides 0.8.3 or later with ecosystem services v2 and Chat summary v1. Keep your existing local dataset, Apple folder, references and disabled actions.
+- Add OneNote only when needed. Removing it leaves the original notebooks unchanged.
+
 ## 1.2.0
 
 ### Added
