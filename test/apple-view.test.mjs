@@ -11,7 +11,7 @@ const actions = Object.fromEntries(view.actions.map(a => [a.id, a.input]))
 const controls = list => list.flatMap(control => [control, ...controls(control.children ?? [])])
 
 test('Separate bindings, explicit reads and no saved Apple data or automatic export', () => {
-  assert.deepEqual(manifest.views.map(v => v.requires), [['connector:notes'], ['connector:apple-notes']])
+  assert.deepEqual(manifest.views.map(v => v.requires), [['connector:notes'], ['connector:apple-notes'], ['connector:onenote']])
   assert.equal(view.presentationVersion, 4)
   assert.deepEqual(view.dataSources, [])
   assert.deepEqual(preview, {})

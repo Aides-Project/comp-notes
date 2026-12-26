@@ -1,0 +1,808 @@
+{
+  "connections": [
+    {
+      "id": "onenote",
+      "origin": "https://graph.microsoft.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "notebook",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "browse",
+      "name": "List OneNote notebooks or sections",
+      "aliases": [
+        "列出 OneNote 笔记本或分区"
+      ],
+      "connection": "onenote",
+      "resources": [
+        "notebook"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "format": "resource"
+          },
+          "offset": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 7
+          }
+        },
+        "required": [
+          "resource",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 800
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 7
+          },
+          "notebook": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "role": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "writable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "version": 1,
+        "profile": {
+          "id": "onenote"
+        },
+        "action": "read"
+      }
+    },
+    {
+      "id": "pages",
+      "name": "Find OneNote pages by title",
+      "aliases": [
+        "按标题查找 OneNote 页面"
+      ],
+      "connection": "onenote",
+      "resources": [
+        "notebook"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "format": "resource"
+          },
+          "section": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          },
+          "search": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "offset": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 7
+          }
+        },
+        "required": [
+          "resource",
+          "section",
+          "search",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 800
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 7
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "sectionName": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "version": 1,
+        "profile": {
+          "id": "onenote"
+        },
+        "action": "read"
+      }
+    },
+    {
+      "id": "read",
+      "name": "Read the selected OneNote page",
+      "aliases": [
+        "阅读所选 OneNote 页面"
+      ],
+      "connection": "onenote",
+      "resources": [
+        "notebook"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "format": "resource"
+          },
+          "section": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          },
+          "offset": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 7
+          }
+        },
+        "required": [
+          "resource",
+          "section",
+          "page",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ordinal": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 12288
+                },
+                "editable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "ordinal",
+                "text",
+                "editable"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 40
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 7
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "modified": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "location": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2048
+          },
+          "media": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "version": 1,
+        "profile": {
+          "id": "onenote"
+        },
+        "action": "read"
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Review a OneNote change",
+      "aliases": [
+        "预览 OneNote 变更"
+      ],
+      "connection": "onenote",
+      "resources": [
+        "notebook"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "format": "resource"
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "page": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "ordinal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "change": {
+            "type": "string",
+            "enum": [
+              "create",
+              "append",
+              "replace"
+            ]
+          }
+        },
+        "required": [
+          "resource",
+          "section",
+          "title",
+          "text",
+          "version",
+          "change"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2048
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "before": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "after": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "review": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "location",
+          "shared",
+          "before",
+          "after",
+          "version",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "version": 1,
+        "profile": {
+          "id": "onenote"
+        },
+        "action": "read"
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create a OneNote page",
+      "aliases": [
+        "创建 OneNote 页面"
+      ],
+      "connection": "onenote",
+      "resources": [
+        "notebook"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "format": "resource"
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "review": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "section",
+          "version",
+          "title",
+          "text",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "readBack": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "readBack"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "version": 1,
+        "profile": {
+          "id": "onenote"
+        },
+        "action": "create"
+      }
+    },
+    {
+      "id": "append",
+      "name": "Append meeting notes in OneNote",
+      "aliases": [
+        "向 OneNote 追加会议纪要"
+      ],
+      "connection": "onenote",
+      "resources": [
+        "notebook"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "format": "resource"
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "page": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "review": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "section",
+          "page",
+          "version",
+          "title",
+          "text",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "readBack": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "readBack"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "version": 1,
+        "profile": {
+          "id": "onenote"
+        },
+        "action": "update"
+      }
+    },
+    {
+      "id": "replace",
+      "name": "Replace one plain paragraph in OneNote",
+      "aliases": [
+        "替换 OneNote 中的一个纯文本段落"
+      ],
+      "connection": "onenote",
+      "resources": [
+        "notebook"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "format": "resource"
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "page": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "ordinal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "review": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "section",
+          "page",
+          "version",
+          "title",
+          "text",
+          "ordinal",
+          "previous",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "readBack": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "readBack"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "service",
+        "version": 1,
+        "profile": {
+          "id": "onenote"
+        },
+        "action": "update"
+      }
+    }
+  ]
+}

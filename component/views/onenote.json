@@ -1,0 +1,611 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.onenote.name",
+  "accessibility": "@l10n:one.source",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "title": "@l10n:one.source"
+      }
+    },
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false
+  },
+  "emptyState": "@l10n:one.empty",
+  "errorState": "@l10n:one.error",
+  "chat": [
+    {
+      "mode": "entry"
+    }
+  ],
+  "state": {
+    "dirStart": "",
+    "pageStart": "",
+    "blockStart": "",
+    "section": "",
+    "search": "",
+    "page": "",
+    "newTitle": "",
+    "newBody": "",
+    "minutes": "",
+    "replacement": "",
+    "paging": false,
+    "compose": false
+  },
+  "dataSources": [
+    {
+      "id": "browse",
+      "name": "@l10n:one.browse",
+      "operation": "browse",
+      "input": {
+        "resource": "$state.resource",
+        "offset": "$state.dirStart"
+      }
+    },
+    {
+      "id": "pages",
+      "name": "@l10n:one.pages",
+      "operation": "pages",
+      "input": {
+        "resource": "$state.resource",
+        "section": "$state.section",
+        "search": "$state.search",
+        "offset": "$state.pageStart"
+      }
+    },
+    {
+      "id": "read",
+      "name": "@l10n:one.read",
+      "operation": "read",
+      "input": {
+        "resource": "$state.resource",
+        "section": "$state.section",
+        "page": "$state.page",
+        "offset": "$state.blockStart"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "previewreplace",
+      "name": "@l10n:one.previewreplace",
+      "operation": "preview",
+      "input": {
+        "resource": "$state.resource",
+        "section": "$state.section",
+        "page": "$state.page",
+        "ordinal": "$row.ordinal",
+        "previous": "$row.text",
+        "title": "$data.read.title",
+        "text": "$state.replacement",
+        "change": "replace",
+        "version": "$data.read.version"
+      }
+    },
+    {
+      "id": "replace",
+      "name": "@l10n:one.replace",
+      "operation": "replace",
+      "input": {
+        "resource": "$state.resource",
+        "section": "$state.section",
+        "page": "$state.page",
+        "ordinal": "$row.ordinal",
+        "previous": "$row.text",
+        "title": "$data.read.title",
+        "text": "$state.replacement",
+        "version": "$result.version",
+        "review": "$result.review"
+      }
+    },
+    {
+      "id": "previewcreate",
+      "name": "@l10n:one.previewcreate",
+      "operation": "preview",
+      "input": {
+        "resource": "$state.resource",
+        "section": "$state.section",
+        "title": "$state.newTitle",
+        "text": "$state.newBody",
+        "change": "create",
+        "version": "$data.pages.version"
+      }
+    },
+    {
+      "id": "create",
+      "name": "@l10n:one.create",
+      "operation": "create",
+      "input": {
+        "resource": "$state.resource",
+        "section": "$state.section",
+        "title": "$state.newTitle",
+        "text": "$state.newBody",
+        "version": "$result.version",
+        "review": "$result.review"
+      }
+    },
+    {
+      "id": "previewappend",
+      "name": "@l10n:one.previewappend",
+      "operation": "preview",
+      "input": {
+        "resource": "$state.resource",
+        "section": "$state.section",
+        "page": "$state.page",
+        "title": "$data.read.title",
+        "text": "$state.minutes",
+        "change": "append",
+        "version": "$data.read.version"
+      }
+    },
+    {
+      "id": "append",
+      "name": "@l10n:one.append",
+      "operation": "append",
+      "input": {
+        "resource": "$state.resource",
+        "section": "$state.section",
+        "page": "$state.page",
+        "title": "$data.read.title",
+        "text": "$state.minutes",
+        "version": "$result.version",
+        "review": "$result.review"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:one.source",
+      "id": "resource"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "navigation",
+          "target": "notes",
+          "title": "@l10n:view.notes.name"
+        },
+        {
+          "type": "navigation",
+          "target": "apple-notes",
+          "title": "@l10n:view.apple-notes.name"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:one.help"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:one.directory"
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "fields": [
+        "notebook"
+      ],
+      "columns": {
+        "notebook": {
+          "label": "@l10n:one.notebook"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "source": "browse",
+      "fields": [
+        "label",
+        "id"
+      ],
+      "columns": {
+        "label": {
+          "label": "@l10n:one.label"
+        },
+        "id": {
+          "label": "@l10n:one.id"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "fields": [
+        "writable"
+      ],
+      "columns": {
+        "writable": {
+          "label": "@l10n:one.writable"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "fields": [
+        "shared"
+      ],
+      "columns": {
+        "shared": {
+          "label": "@l10n:one.shared"
+        }
+      }
+    },
+    {
+      "type": "picker",
+      "id": "section",
+      "title": "@l10n:one.section",
+      "source": "browse",
+      "fields": [
+        "id",
+        "label"
+      ]
+    },
+    {
+      "type": "search",
+      "id": "search",
+      "title": "@l10n:one.search"
+    },
+    {
+      "type": "picker",
+      "id": "page",
+      "title": "@l10n:one.page",
+      "source": "pages",
+      "fields": [
+        "id",
+        "label"
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "paging",
+      "title": "@l10n:one.paging"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "paging",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:one.more"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "source": "browse",
+              "fields": [
+                "next"
+              ],
+              "columns": {
+                "next": {
+                  "label": "@l10n:one.next"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "dirStart",
+              "title": "@l10n:one.dirStart"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "source": "pages",
+              "fields": [
+                "next"
+              ],
+              "columns": {
+                "next": {
+                  "label": "@l10n:one.next"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "pageStart",
+              "title": "@l10n:one.pageStart"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "source": "read",
+              "fields": [
+                "next"
+              ],
+              "columns": {
+                "next": {
+                  "label": "@l10n:one.next"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "blockStart",
+              "title": "@l10n:one.blockStart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "source": "read",
+      "fields": [
+        "location"
+      ],
+      "columns": {
+        "location": {
+          "label": "@l10n:one.location"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "read",
+      "fields": [
+        "modified"
+      ],
+      "columns": {
+        "modified": {
+          "label": "@l10n:one.modified"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "read",
+      "fields": [
+        "media"
+      ],
+      "columns": {
+        "media": {
+          "label": "@l10n:one.media"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:one.access"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:one.safety"
+    },
+    {
+      "type": "table",
+      "source": "read",
+      "fields": [
+        "text",
+        "editable"
+      ],
+      "columns": {
+        "text": {
+          "label": "@l10n:one.text"
+        },
+        "editable": {
+          "label": "@l10n:one.editable"
+        }
+      },
+      "children": [
+        {
+          "type": "multiline",
+          "id": "replacement",
+          "title": "@l10n:one.replacement",
+          "initialField": "text"
+        },
+        {
+          "type": "button",
+          "action": "previewreplace",
+          "title": "@l10n:one.previewreplace"
+        },
+        {
+          "type": "result",
+          "action": "previewreplace",
+          "title": "@l10n:one.previewreplace",
+          "fields": [
+            "location",
+            "shared",
+            "before",
+            "after"
+          ],
+          "columns": {
+            "location": {
+              "label": "@l10n:one.location"
+            },
+            "shared": {
+              "label": "@l10n:one.shared"
+            },
+            "before": {
+              "label": "@l10n:one.before"
+            },
+            "after": {
+              "label": "@l10n:one.after"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "replace",
+          "title": "@l10n:one.replace"
+        },
+        {
+          "type": "result",
+          "action": "replace",
+          "title": "@l10n:one.replace",
+          "fields": [
+            "title",
+            "id",
+            "readBack"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:one.title"
+            },
+            "id": {
+              "label": "@l10n:one.id"
+            },
+            "readBack": {
+              "label": "@l10n:one.readBack"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "compose",
+      "title": "@l10n:one.compose"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "compose",
+      "children": [
+        {
+          "type": "input",
+          "id": "newTitle",
+          "title": "@l10n:one.newTitle"
+        },
+        {
+          "type": "multiline",
+          "id": "newBody",
+          "title": "@l10n:one.newBody"
+        },
+        {
+          "type": "button",
+          "action": "previewcreate",
+          "title": "@l10n:one.previewcreate"
+        },
+        {
+          "type": "result",
+          "action": "previewcreate",
+          "title": "@l10n:one.previewcreate",
+          "fields": [
+            "location",
+            "shared",
+            "before",
+            "after"
+          ],
+          "columns": {
+            "location": {
+              "label": "@l10n:one.location"
+            },
+            "shared": {
+              "label": "@l10n:one.shared"
+            },
+            "before": {
+              "label": "@l10n:one.before"
+            },
+            "after": {
+              "label": "@l10n:one.after"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "create",
+          "title": "@l10n:one.create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "title": "@l10n:one.create",
+          "fields": [
+            "title",
+            "id",
+            "readBack"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:one.title"
+            },
+            "id": {
+              "label": "@l10n:one.id"
+            },
+            "readBack": {
+              "label": "@l10n:one.readBack"
+            }
+          }
+        },
+        {
+          "type": "multiline",
+          "id": "minutes",
+          "title": "@l10n:one.minutes"
+        },
+        {
+          "type": "button",
+          "action": "previewappend",
+          "title": "@l10n:one.previewappend"
+        },
+        {
+          "type": "result",
+          "action": "previewappend",
+          "title": "@l10n:one.previewappend",
+          "fields": [
+            "location",
+            "shared",
+            "before",
+            "after"
+          ],
+          "columns": {
+            "location": {
+              "label": "@l10n:one.location"
+            },
+            "shared": {
+              "label": "@l10n:one.shared"
+            },
+            "before": {
+              "label": "@l10n:one.before"
+            },
+            "after": {
+              "label": "@l10n:one.after"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "append",
+          "title": "@l10n:one.append"
+        },
+        {
+          "type": "result",
+          "action": "append",
+          "title": "@l10n:one.append",
+          "fields": [
+            "title",
+            "id",
+            "readBack"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:one.title"
+            },
+            "id": {
+              "label": "@l10n:one.id"
+            },
+            "readBack": {
+              "label": "@l10n:one.readBack"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
