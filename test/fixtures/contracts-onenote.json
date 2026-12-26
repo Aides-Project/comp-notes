@@ -1,0 +1,579 @@
+[
+  {
+    "connector": "onenote",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "offset": ""
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "id": "section1",
+          "label": "Team · section1"
+        }
+      ],
+      "next": "",
+      "notebook": "Work",
+      "role": "owner",
+      "shared": true,
+      "writable": true
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "offset": ""
+    },
+    "expect": "accept",
+    "output": {
+      "items": [],
+      "next": ""
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "offset": ""
+    },
+    "expect": "deny",
+    "output": {
+      "items": [
+        {
+          "id": "section1",
+          "label": "Team · section1"
+        }
+      ],
+      "next": "",
+      "notebook": "Work",
+      "role": "owner",
+      "shared": true,
+      "writable": true,
+      "href": "https://invalid.example"
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "resource": "book",
+      "offset": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "pages",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "search": "Meeting",
+      "offset": ""
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "id": "page1",
+          "label": "Meeting · page1"
+        },
+        {
+          "id": "page2",
+          "label": "Meeting · page2"
+        }
+      ],
+      "next": "",
+      "sectionName": "Team",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "pages",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "search": "Meeting",
+      "offset": ""
+    },
+    "expect": "accept",
+    "output": {
+      "items": [],
+      "next": ""
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "pages",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "search": "Meeting",
+      "offset": ""
+    },
+    "expect": "deny",
+    "output": {
+      "items": [
+        {
+          "id": "page1",
+          "label": "Meeting · page1"
+        },
+        {
+          "id": "page2",
+          "label": "Meeting · page2"
+        }
+      ],
+      "next": "",
+      "sectionName": "Team",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "href": "https://invalid.example"
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "pages",
+    "caller": "agent",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "search": "Meeting",
+      "offset": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "offset": ""
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "ordinal": "0",
+          "text": "Earlier",
+          "editable": true
+        },
+        {
+          "ordinal": "1",
+          "text": "Read-only table cell",
+          "editable": false
+        }
+      ],
+      "title": "Meeting",
+      "modified": "2026-01-02T03:04:05Z",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "location": "Work › Team › Meeting › page1",
+      "media": 1,
+      "next": ""
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "offset": ""
+    },
+    "expect": "accept",
+    "output": {
+      "items": [],
+      "next": ""
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "offset": ""
+    },
+    "expect": "deny",
+    "output": {
+      "items": [
+        {
+          "ordinal": "0",
+          "text": "Earlier",
+          "editable": true
+        },
+        {
+          "ordinal": "1",
+          "text": "Read-only table cell",
+          "editable": false
+        }
+      ],
+      "title": "Meeting",
+      "modified": "2026-01-02T03:04:05Z",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "location": "Work › Team › Meeting › page1",
+      "media": 1,
+      "next": "",
+      "href": "https://invalid.example"
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "offset": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "change": "create"
+    },
+    "expect": "accept",
+    "output": {
+      "location": "Work › Team",
+      "shared": true,
+      "before": "",
+      "after": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept",
+    "output": {
+      "id": "page1",
+      "title": "Meeting",
+      "readBack": true
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "html": "raw"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny",
+    "output": {
+      "id": "page1",
+      "title": "Meeting",
+      "readBack": false
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "change": "append"
+    },
+    "expect": "accept",
+    "output": {
+      "location": "Work › Team",
+      "shared": true,
+      "before": "",
+      "after": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "append",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept",
+    "output": {
+      "id": "page1",
+      "title": "Meeting",
+      "readBack": true
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "append",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "append",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "html": "raw"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "append",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny",
+    "output": {
+      "id": "page1",
+      "title": "Meeting",
+      "readBack": false
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "append",
+    "caller": "agent",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "ordinal": "0",
+      "previous": "Earlier",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "change": "replace"
+    },
+    "expect": "accept",
+    "output": {
+      "location": "Work › Team",
+      "shared": true,
+      "before": "Earlier",
+      "after": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "ordinal": "0",
+      "previous": "Earlier",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept",
+    "output": {
+      "id": "page1",
+      "title": "Meeting",
+      "readBack": true
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "ordinal": "0",
+      "previous": "Earlier",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "ordinal": "0",
+      "previous": "Earlier",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "html": "raw"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "replace",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "ordinal": "0",
+      "previous": "Earlier",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny",
+    "output": {
+      "id": "page1",
+      "title": "Meeting",
+      "readBack": false
+    }
+  },
+  {
+    "connector": "onenote",
+    "operation": "replace",
+    "caller": "agent",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "page": "page1",
+      "ordinal": "0",
+      "previous": "Earlier",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  }
+]

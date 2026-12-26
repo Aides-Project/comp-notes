@@ -73,6 +73,7 @@
     }
   ],
   "layout": [
+    {"type":"row","children":[{"type":"navigation","target":"apple-notes","title":"@l10n:view.apple-notes.name"},{"type":"navigation","target":"onenote","title":"@l10n:view.onenote.name"}]},
     {
       "type": "sheet",
       "title": "@l10n:action.create",

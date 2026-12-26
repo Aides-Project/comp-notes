@@ -1,0 +1,50 @@
+{
+  "browse": {
+    "items": [
+      {
+        "id": "section1",
+        "label": "Team · section1"
+      }
+    ],
+    "next": "",
+    "notebook": "Work",
+    "role": "owner",
+    "shared": true,
+    "writable": true
+  },
+  "pages": {
+    "items": [
+      {
+        "id": "page1",
+        "label": "Meeting · page1"
+      },
+      {
+        "id": "page2",
+        "label": "Meeting · page2"
+      }
+    ],
+    "next": "",
+    "sectionName": "Team",
+    "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "read": {
+    "items": [
+      {
+        "ordinal": "0",
+        "text": "Earlier",
+        "editable": true
+      },
+      {
+        "ordinal": "1",
+        "text": "Read-only table cell",
+        "editable": false
+      }
+    ],
+    "title": "Meeting",
+    "modified": "2026-01-02T03:04:05Z",
+    "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "location": "Work › Team › Meeting › page1",
+    "media": 1,
+    "next": ""
+  }
+}

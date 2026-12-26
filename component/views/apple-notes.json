@@ -103,6 +103,7 @@
       "type": "binding",
       "title": "@l10n:ui.notes.source"
     },
+    {"type":"row","children":[{"type":"navigation","target":"notes","title":"@l10n:view.notes.name"},{"type":"navigation","target":"onenote","title":"@l10n:view.onenote.name"}]},
     {
       "type": "text",
       "text": "@l10n:ui.notes.notice"

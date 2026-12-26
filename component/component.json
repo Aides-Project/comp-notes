@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "notes",
   "name": "Notes",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "minAidesVersion": "0.8.3",
-  "description": "Keep tagged notes in Aides or work in a selected Apple Notes folder on your Mac.",
+  "description": "Write in Aides, use Apple Notes or review and edit pages in a selected OneNote notebook.",
   "license": "MIT",
   "connectors": [
     {
@@ -16,6 +16,11 @@
       "id": "apple-notes",
       "name": "Apple Notes",
       "entry": "connector/apple-notes.json"
+    },
+    {
+      "id": "onenote",
+      "name": "OneNote",
+      "entry": "connector/onenote.json"
     }
   ],
   "views": [
@@ -33,6 +38,34 @@
       "entry": "views/apple-notes.json",
       "requires": [
         "connector:apple-notes"
+      ]
+    },
+    {
+      "id": "onenote",
+      "name": "OneNote",
+      "entry": "views/onenote.json",
+      "requires": [
+        "connector:onenote"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "noteguide",
+      "name": "Choose a notes source",
+      "entry": "skills/noteguide/SKILL.md",
+      "optionalRequires": [
+        "connector:notes",
+        "connector:apple-notes",
+        "connector:onenote"
+      ],
+      "aliases": [
+        "选择笔记来源",
+        "OneNote meeting notes"
+      ],
+      "examples": [
+        "How do I add my meeting notes to OneNote?",
+        "怎样把会议纪要追加到指定的 OneNote 页面？"
       ]
     }
   ]
