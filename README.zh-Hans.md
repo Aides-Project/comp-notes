@@ -40,7 +40,7 @@ OneNote 使用独立的 Microsoft 委托授权。身份和续签使用 openid、
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本与本地审定的生态工具，按[英文步骤](README.md#development)执行验证、夹具测试、打包、校验摘要和隔离升级。预览三个页面的英简双语及正常、空、拒绝和错误状态。仅使用合成资料。
+使用 Node.js 24.12 或更高版本与[工作流固定的生态工具](.github/workflows/check.yml)，按[英文步骤](README.md#development)执行验证、夹具测试、打包、校验摘要和隔离升级。预览三个页面的英简双语及正常、空、拒绝和错误状态。仅使用合成资料。
 
 ## 贡献 {#contributing}
 

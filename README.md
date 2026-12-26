@@ -130,9 +130,11 @@ A reviewed OneNote sign-in is still pending. Until then, the Aides and Apple sou
 
 ## Development
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Run these commands from the repository root.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 and `ecosystemServices` v2 support. Run these commands from the repository root.
 
 ~~~sh
+git clone https://github.com/Aides-Project/components.git .aides-tools
+git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
 export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 node .aides-tools/cli/index.mts inspect
 node .aides-tools/cli/index.mts validate
@@ -163,8 +165,8 @@ checks the original notes page and dataset retention. To check an upgrade,
 pass the path to a verified 1.0.0 archive as the final argument to the
 isolated command.
 
-See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
-and the [isolated developer flow](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation).
+See the [public specification](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020/specifications/v1)
+and the [isolated developer flow](https://github.com/Aides-Project/components/blob/62a415fbe88026cf3556d43ffaf778fe7aac7020/docs/development.md#reproduce-an-isolated-installation).
 Use ZIPs only for isolated checks. Official GitHub Releases describe versions.
 Install production builds through the signed catalog in Aides.
 
