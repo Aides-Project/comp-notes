@@ -270,6 +270,68 @@
   },
   {
     "connector": "onenote",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "change": "create"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "change": "create"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "change": "delete"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onenote",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "book",
+      "section": "section1",
+      "title": "Meeting",
+      "text": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "change": "create"
+    },
+    "expect": "deny",
+    "output": {
+      "location": "Work › Team",
+      "shared": true,
+      "before": "",
+      "after": "Decision",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "connector": "onenote",
     "operation": "create",
     "caller": "view",
     "input": {
