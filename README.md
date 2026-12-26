@@ -106,10 +106,7 @@ synchronize existing notes.
 
 ## Development
 
-Use Node.js 24.12 or later. The published workflow pins predate Chat cards.
-For local testing, use a reviewed components checkout with `chatSummary:1`
-support in `.aides-tools`. Update all workflow pins together once those
-tools are published and reviewed. Run the following from the repository root.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Run these commands from the repository root.
 
 ~~~sh
 export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
@@ -139,8 +136,8 @@ checks the original notes page and dataset retention. To check an upgrade,
 pass the path to a verified 1.0.0 archive as the final argument to the
 isolated command.
 
-See the [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1)
-and the [isolated developer flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation).
+See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
+and the [isolated developer flow](https://github.com/Aides-Project/components/blob/fb38dca1f923a86fb6eb452a2a873de701b58a26/docs/development.md#reproduce-an-isolated-installation).
 Use ZIPs only for isolated checks. Official GitHub Releases describe versions.
 Install production builds through the signed catalog in Aides.
 
