@@ -1,0 +1,16 @@
+[
+  {"connector":"notes","operation":"list","caller":"agent","input":{"ids":["study"]},"expect":"accept","output":{"items":[{"id":"study","title":"Light","body":"Aides excerpt","tags":"optics","source":{},"version":2}],"revision":4}},
+  {"connector":"notes","operation":"list","caller":"agent","input":{"ids":["missing"]},"expect":"accept","output":{"items":[],"revision":4}},
+  {"connector":"notes","operation":"list","caller":"agent","input":{"folder":"another"},"expect":"deny"},
+  {"connector":"notes","operation":"save","caller":"agent","input":{"revision":4,"records":[{"id":"opaque-handle","title":"Light","modified":"2026-12-23T12:00:00Z"}]},"expect":"deny"},
+  {"connector":"apple-notes","operation":"search","caller":"agent","input":{"query":"光"},"expect":"accept","output":{"items":[{"id":"opaque-handle","title":"Light","modified":"2026-12-23T12:00:00Z"}]}},
+  {"connector":"apple-notes","operation":"search","caller":"agent","input":{"query":"absent"},"expect":"accept","output":{"items":[]}},
+  {"connector":"apple-notes","operation":"search","caller":"agent","input":{"query":"光","offset":10},"expect":"accept","output":{"items":[],"next":20}},
+  {"connector":"apple-notes","operation":"search","caller":"agent","input":{"query":"光","folder":"another"},"expect":"deny"},
+  {"connector":"apple-notes","operation":"search","caller":"agent","input":{"query":"光"},"expect":"deny","output":{"items":[{"id":"other","title":"Hidden","modified":"2026-12-23T12:00:00Z","locked":true}]}},
+  {"connector":"apple-notes","operation":"search","caller":"agent","input":{"query":"光"},"expect":"deny","output":{"items":[{"id":"other","title":"Light","modified":"2026-12-23T12:00:00Z","text":"Not approved"}]}},
+  {"connector":"apple-notes","operation":"get","caller":"agent","input":{"id":"opaque-handle"},"expect":"accept","output":{"id":"opaque-handle","title":"Light","text":"Light\n所选片段","modified":"2026-12-23T12:00:00Z","revision":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","writable":false,"truncated":true}},
+  {"connector":"apple-notes","operation":"get","caller":"agent","input":{"id":"opaque-handle","dataset":"notes"},"expect":"deny"},
+  {"connector":"apple-notes","operation":"get","caller":"agent","input":{"id":"opaque-handle"},"expect":"deny","output":{"id":"opaque-handle","title":"Light","text":"Hidden","modified":"2026-12-23T12:00:00Z","revision":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","writable":false,"truncated":false,"locked":true}},
+  {"connector":"apple-notes","operation":"open","caller":"agent","input":{"id":"opaque-handle","currentTitle":"Light"},"expect":"deny"}
+]

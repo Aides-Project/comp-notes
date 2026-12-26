@@ -4,6 +4,22 @@
   "accessibility": "@l10n:ui.notes.accessibility",
   "emptyState": "@l10n:ui.notes.empty",
   "errorState": "@l10n:ui.notes.error",
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "apple-notes",
+      "operation": "search",
+      "layout": "list",
+      "fields": ["items.title", "items.modified"]
+    },
+    {
+      "mode": "temporary",
+      "connector": "apple-notes",
+      "operation": "get",
+      "layout": "text",
+      "fields": ["title", "text"]
+    }
+  ],
   "state": {
     "offset": 0,
     "query": "",

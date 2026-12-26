@@ -7,7 +7,7 @@ Tag a note to find it later, link it to a source document or share selected
 fields in one Chat.
 
 The signed catalog version, Notes 1.0.0, stores notes in Aides. The unreleased
-1.1.0 build calls this page **Aides Notes** and adds a separate **Apple Notes**
+1.2.0 build calls this page **Aides Notes** and adds a separate **Apple Notes**
 page. Each page has its own binding. Adding a source does not copy, merge or
 synchronize existing notes.
 
@@ -20,6 +20,21 @@ synchronize existing notes.
   The source pointer stays out of the reference. Nothing goes into memory
   automatically.
 - Use the native interface in English or Simplified Chinese.
+
+### Chat previews in the unreleased build
+
+- Aides Notes and Apple Notes use separate, read-only cards on the device
+  where you asked. Each card expires. Viewing a card does not start a search,
+  open Notes, attach a reference or save a copy.
+- For example, ask “Which Aides notes mention optics?” The preview can show
+  titles and permitted note text. Long text may be omitted. Check the
+  original before relying on a partial result.
+- Search Apple Notes to see matching unlocked titles and modification dates.
+  Ask to read a specific result separately to see its permitted text.
+  A search can have more pages even when the current page is empty.
+- To make a separate copy, select the text yourself and review its
+  destination. Apple Notes results never automatically populate the Aides
+  dataset. Open the corresponding page for edits.
 
 ### Apple Notes in the unreleased build
 
@@ -65,8 +80,9 @@ synchronize existing notes.
 
 - Notes 1.0.0 requires Aides 0.8.0 or later. Workspace notes need no separate
   account. On Aides 0.8.0, keep Notes 1.0.0.
-- The 1.1.0 development build requires Aides 0.8.1 or later with Apple host
-  capability v1. Both versions use schema 1 and presentation 4.
+- The 1.2.0 development build requires Aides 0.8.3 or later with
+  `chatSummary:1`. Apple Notes also needs Apple host capability v1. Both
+  versions use schema 1 and presentation 4.
 - To try Apple Notes in that build, select the Notes account and folder on
   one authorized Mac. Give folders distinct labels if their names are
   ambiguous. If the Mac is locked, offline or no longer authorized, restore
@@ -90,20 +106,21 @@ synchronize existing notes.
 
 ## Development
 
-Use Node.js 24.12 or later. From the repository root, check out the tools
-revision pinned by both reusable workflows. Keep those pins identical and
-verify support for Apple v1 and presentation 4 before release.
+Use Node.js 24.12 or later. The published workflow pins predate Chat cards.
+For local testing, use a reviewed components checkout with `chatSummary:1`
+support in `.aides-tools`. Update all workflow pins together once those
+tools are published and reviewed. Run the following from the repository root.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
+export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 node .aides-tools/cli/index.mts inspect
 node .aides-tools/cli/index.mts validate
 node .aides-tools/cli/index.mts locales
 node .aides-tools/cli/index.mts test component test/fixtures/contracts.json
+node .aides-tools/cli/index.mts test component test/fixtures/contracts-chat.json
 node --test test/*.test.mjs
 node .aides-tools/cli/index.mts package
-node .aides-tools/cli/index.mts verify dist/notes-1.1.0.zip dist/notes-1.1.0.zip.sha256
+node .aides-tools/cli/index.mts verify dist/notes-1.2.0.zip dist/notes-1.2.0.zip.sha256
 ~~~
 
 For the following checks, set `AIDES_DESKTOP` and `AIDES_DEBUG_SERVER` to
@@ -113,7 +130,7 @@ disposable workspace.
 ~~~sh
 node .aides-tools/cli/index.mts preview component views/notes.json normal test/preview.json en
 node .aides-tools/cli/index.mts preview component views/apple-notes.json normal test/apple-preview.json en
-node .aides-tools/cli/isolated.mts dist/notes-1.1.0.zip test/isolated.json
+node .aides-tools/cli/isolated.mts dist/notes-1.2.0.zip test/isolated.json
 ~~~
 
 Repeat both previews with `zh-Hans` and the empty, denied and error states.

@@ -1,6 +1,15 @@
 {
   "presentationVersion": 4,
   "title": "@l10n:view.notes.name",
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "notes",
+      "operation": "list",
+      "layout": "list",
+      "fields": ["items.title", "items.body"]
+    }
+  ],
   "state": {
     "new-tags": "",
     "new-source": {},

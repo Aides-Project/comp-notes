@@ -8,7 +8,7 @@ const operations = Object.fromEntries(apple.operations.map(op => [op.id, op]))
 
 test('Aides records retain their own connector and original collection', () => {
   assert.equal(manifest.id, 'notes')
-  assert.equal(manifest.minAidesVersion, '0.8.1')
+  assert.equal(manifest.minAidesVersion, '0.8.3')
   assert.deepEqual(manifest.connectors.map(c => c.id), ['notes', 'apple-notes'])
   assert.deepEqual(local.datasets.map(d => [d.id, d.version]), [['notes', 1]])
   assert.deepEqual(local.operations.map(op => op.id), ['list', 'save', 'delete'])
